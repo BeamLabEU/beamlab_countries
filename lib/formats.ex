@@ -1,26 +1,41 @@
 defmodule BeamLabCountries.Formats do
   @moduledoc """
-  Formats numbers, dates and money the way a country writes them, using the
-  `decimal_separator`, `thousands_separator`, `date_format` and `currency_format`
-  fields of `BeamLabCountries.Country`.
+  Formats numbers, dates and money the way a country or a language writes them.
 
-  Every function takes a `%BeamLabCountries.Country{}` or an alpha2 code and returns `nil`
-  for an unknown code. Separators are CLDR's, so some are non-breaking spaces (`"\\u00A0"`
-  or `"\\u202F"`). Negative numbers get an ASCII `-` in front of the whole value.
+  Every function takes one of these first, and returns `nil` for an unknown one:
+
+    * a `%BeamLabCountries.Country{}` or an alpha2 code: the country's `decimal_separator`,
+      `thousands_separator`, `date_format` and `currency_format`
+    * `{:locale, code}`, a language code with or without a region (`{:locale, "et"}`,
+      `{:locale, "pt-PT"}`, also `"pt_PT"`): the formats of that language. A region without
+      formats of its own gets the language's (`"en-EE"` is `"en"`)
+
+  The tuple is needed because the codes overlap: `"et"` alone is Ethiopia, not Estonian.
+
+  Separators are CLDR's, so some are non-breaking spaces (`"\\u00A0"` or `"\\u202F"`).
+  Negative numbers get an ASCII `-` in front of the whole value.
 
   Numbers and amounts may be integers, floats or `Decimal` structs. Decimals are formatted
   exactly, never through a float, so they are the right input for prices and invoice totals.
 
-  One format per country is used, taken from its main language, and digits are grouped
+  One format per country is used, taken from its main language; pass `{:locale, code}` for
+  another one. Digits are grouped
   by thousands everywhere (no Indian lakh grouping), see `BeamLabCountries.Country`.
   """
 
   alias BeamLabCountries.Country
   alias BeamLabCountries.Currencies
+  alias BeamLabCountries.LocaleFormats
 
   @date_tokens ~r/YYYY|MM|M|DD|D/
 
+  # Put between an amount and a sign that is a letter ("CHF 5.00").
+  @nbsp "\u00A0"
+
   @type country :: Country.t() | String.t()
+
+  @typedoc "Whose formats to use: a country, or a language code as `{:locale, code}`."
+  @type source :: country() | {:locale, String.t()}
 
   # A `Decimal` struct, matched by shape so that the `decimal` package is not a dependency.
   @type decimal :: %{
@@ -33,7 +48,7 @@ defmodule BeamLabCountries.Formats do
   defguardp is_decimal(value) when is_struct(value, Decimal)
 
   @doc """
-  Formats a number with the country's separators.
+  Formats a number with the separators of a country or language.
 
   ## Options
 
@@ -62,6 +77,9 @@ defmodule BeamLabCountries.Formats do
       iex> BeamLabCountries.Formats.format_number("DE", Decimal.new("2.675"), decimals: 2)
       "2,68"
 
+      iex> BeamLabCountries.Formats.format_number({:locale, "pt-BR"}, 1234.5)
+      "1.234,50"
+
       iex> BeamLabCountries.Formats.format_number("XX", 1)
       nil
 
@@ -70,22 +88,22 @@ defmodule BeamLabCountries.Formats do
   floating-point rounding (`2.675` is stored as `2.67499...`), so use a `Decimal` where
   the last digit matters.
   """
-  @spec format_number(country(), number() | decimal(), keyword()) :: String.t() | nil
-  def format_number(country, number, opts \\ [])
+  @spec format_number(source(), number() | decimal(), keyword()) :: String.t() | nil
+  def format_number(source, number, opts \\ [])
       when is_number(number) or is_decimal(number) do
-    case fetch(country) do
+    case formats(source) do
       nil ->
         nil
 
-      country ->
-        decimals = decimals!(opts, default_decimals(number))
+      formats ->
+        decimals = decimals!(opts, :decimals, default_decimals(number))
         {sign, digits} = digits(number, decimals)
-        sign <> localize(digits, country)
+        sign <> group(digits, formats.group, formats.decimal)
     end
   end
 
   @doc """
-  Formats a date with the country's short date pattern.
+  Formats a date with the short date pattern of a country or language.
 
   Accepts a `Date`, `NaiveDateTime`, `DateTime`, or any map with `:year`, `:month` and `:day`.
 
@@ -100,17 +118,20 @@ defmodule BeamLabCountries.Formats do
       iex> BeamLabCountries.Formats.format_date("JP", ~N[2026-03-07 10:00:00])
       "2026/03/07"
 
+      iex> BeamLabCountries.Formats.format_date({:locale, "en-GB"}, ~D[2026-03-07])
+      "07/03/2026"
+
       iex> BeamLabCountries.Formats.format_date("XX", ~D[2026-03-07])
       nil
   """
-  @spec format_date(country(), Date.t() | %{year: integer(), month: 1..12, day: 1..31}) ::
+  @spec format_date(source(), Date.t() | %{year: integer(), month: 1..12, day: 1..31}) ::
           String.t() | nil
-  def format_date(country, %{year: year, month: month, day: day}) do
-    case fetch(country) do
+  def format_date(source, %{year: year, month: month, day: day}) do
+    case formats(source) do
       nil ->
         nil
 
-      %Country{date_format: pattern} ->
+      %{date: pattern} ->
         Regex.replace(@date_tokens, pattern, fn
           "YYYY" -> format_year(year)
           "MM" -> pad2(month)
@@ -122,16 +143,27 @@ defmodule BeamLabCountries.Formats do
   end
 
   @doc """
-  Formats an amount of money with the country's separators and currency pattern.
+  Formats an amount of money with the separators, currency pattern and currency signs of a
+  country or language.
 
-  The currency defaults to the country's `currency_code`, and its symbol and number of
-  decimal places come from `BeamLabCountries.Currencies`. Returns `nil` for an unknown
-  country, or when the country has no currency or the currency is unknown.
+  For a country the currency defaults to its `currency_code`. A language has no currency of
+  its own, so `:currency` is needed with `{:locale, code}`. Returns `nil` for an unknown
+  country or language, and when there is no currency or it is unknown.
+
+  The sign is the one the language itself uses, from CLDR: `"₽"` in Russian and `"RUB"` in
+  English, `"$"` in the United States and `"US$"` in Canada. A currency the language has no
+  clear sign for is written as its code. A sign that is a letter never touches the amount
+  (`"CHF 5.00"`, with a non-breaking space).
 
   ## Options
 
     * `:currency` - an ISO 4217 code to use instead of the country's own
-    * `:native` - use the native symbol (`"ƒ"` rather than `"Afl."`). Default: `false`
+    * `:native` - use the sign of the currency's own country (`"kr"` rather than `"SEK"`),
+      whatever the language. Several currencies share one, such as `"$"`. Default: `false`
+    * `:decimals` - the fewest digits after the decimal separator, from `0` to `15`.
+      Default: the currency's `decimal_digits`
+    * `:max_decimals` - round to this many digits instead and drop trailing zeros down to
+      `:decimals`, from `0` to `15`. Default: `:decimals`, also when it is less than that
 
   ## Examples
 
@@ -153,27 +185,77 @@ defmodule BeamLabCountries.Formats do
       iex> BeamLabCountries.Formats.format_currency("DE", Decimal.new("30921.855"))
       "30.921,86\\u00A0€"
 
-  A `Decimal` amount is rounded to the currency's decimal places (half away from zero)
-  without going through a float.
+      iex> BeamLabCountries.Formats.format_currency({:locale, "ru"}, 5, currency: "RUB")
+      "5,00\\u00A0₽"
+
+      iex> BeamLabCountries.Formats.format_currency({:locale, "en"}, 5, currency: "RUB")
+      "RUB\\u00A05.00"
+
+  A price per unit can be far below a cent, and a round forint price needs no decimals:
+
+      iex> BeamLabCountries.Formats.format_currency("US", Decimal.new("0.00003"), max_decimals: 5)
+      "$0.00003"
+
+      iex> BeamLabCountries.Formats.format_currency("US", Decimal.new("1.5"), max_decimals: 5)
+      "$1.50"
+
+      iex> BeamLabCountries.Formats.format_currency("HU", 1234, decimals: 0, max_decimals: 2)
+      "1\\u00A0234\\u00A0Ft"
+
+  A `Decimal` amount is rounded (half away from zero) without going through a float.
   """
-  @spec format_currency(country(), number() | decimal(), keyword()) :: String.t() | nil
-  def format_currency(country, amount, opts \\ [])
+  @spec format_currency(source(), number() | decimal(), keyword()) :: String.t() | nil
+  def format_currency(source, amount, opts \\ [])
       when is_number(amount) or is_decimal(amount) do
-    with %Country{currency_format: pattern} = country <- fetch(country),
-         code when is_binary(code) <- Keyword.get(opts, :currency, country.currency_code),
-         %{decimal_digits: decimals} = currency <- Currencies.get(code) do
+    with %{} = formats <- formats(source),
+         code when is_binary(code) <- Keyword.get(opts, :currency, formats.currency_code),
+         %{} = currency <- Currencies.get(code) do
+      min = decimals!(opts, :decimals, currency.decimal_digits)
+      max = max(decimals!(opts, :max_decimals, min), min)
+
+      {sign, digits} = digits(amount, max)
+
+      digits =
+        digits |> trim_zeros(max - min) |> group(formats.currency_group, formats.currency_decimal)
+
       symbol =
-        if Keyword.get(opts, :native, false), do: currency.symbol_native, else: currency.symbol
+        if Keyword.get(opts, :native, false),
+          do: currency.symbol_native,
+          else: LocaleFormats.symbol(formats.locale, currency.code)
 
-      {sign, digits} = digits(amount, decimals)
-
-      sign <>
-        (pattern
-         |> String.replace("{{amount}}", localize(digits, country))
-         |> String.replace("{{symbol}}", symbol))
+      pattern = Map.get(formats.currency_patterns, currency.code, formats.currency)
+      sign <> place_symbol(pattern, digits, symbol)
     else
       _ -> nil
     end
+  end
+
+  # Drops up to `count` trailing zeros, and the point when no decimals are left.
+  defp trim_zeros(digits, 0), do: digits
+
+  defp trim_zeros(digits, count) do
+    {kept, tail} = String.split_at(digits, -count)
+    String.trim_trailing(kept <> String.trim_trailing(tail, "0"), ".")
+  end
+
+  # CLDR's currency spacing: a no-break space between the amount and a sign whose nearest
+  # character is not a symbol, where the pattern has nothing between the two.
+  defp place_symbol(pattern, digits, symbol) do
+    pattern =
+      cond do
+        pattern =~ "{{symbol}}{{amount}}" and not (symbol =~ ~r/\p{S}$/u) ->
+          String.replace(pattern, "{{symbol}}", "{{symbol}}" <> @nbsp)
+
+        pattern =~ "{{amount}}{{symbol}}" and not (symbol =~ ~r/^\p{S}/u) ->
+          String.replace(pattern, "{{symbol}}", @nbsp <> "{{symbol}}")
+
+        true ->
+          pattern
+      end
+
+    pattern
+    |> String.replace("{{amount}}", digits)
+    |> String.replace("{{symbol}}", symbol)
   end
 
   # Absolute value as a "1234.50" string plus its sign. A negative amount that rounds to zero
@@ -255,9 +337,6 @@ defmodule BeamLabCountries.Formats do
     |> Enum.join(separator)
   end
 
-  defp localize(digits, %Country{} = country),
-    do: group(digits, country.thousands_separator, country.decimal_separator)
-
   defp pad2(n), do: n |> Integer.to_string() |> String.pad_leading(2, "0")
 
   defp format_year(year) do
@@ -265,16 +344,60 @@ defmodule BeamLabCountries.Formats do
     sign <> (year |> abs() |> Integer.to_string() |> String.pad_leading(4, "0"))
   end
 
-  defp decimals!(opts, default) do
-    case Keyword.get(opts, :decimals, default) do
+  defp decimals!(opts, key, default) do
+    case Keyword.get(opts, key, default) do
       n when is_integer(n) and n in 0..15 ->
         n
 
       other ->
-        raise ArgumentError, ":decimals must be an integer in 0..15, got: #{inspect(other)}"
+        raise ArgumentError, "#{inspect(key)} must be an integer in 0..15, got: #{inspect(other)}"
     end
   end
 
-  defp fetch(%Country{} = country), do: country
-  defp fetch(code), do: BeamLabCountries.get(code)
+  # What a source writes with, in one shape for a country and a language.
+  defp formats({:locale, locale}) do
+    with %{} = formats <- LocaleFormats.get(locale) do
+      Map.merge(formats, %{locale: locale, currency_code: nil})
+    end
+  end
+
+  defp formats(%Country{} = country) do
+    Map.merge(
+      %{
+        decimal: country.decimal_separator,
+        group: country.thousands_separator,
+        date: country.date_format,
+        currency: country.currency_format,
+        locale: country.number_format_locale,
+        currency_code: country.currency_code
+      },
+      money(country)
+    )
+  end
+
+  defp formats(code) do
+    with %Country{} = country <- BeamLabCountries.get(code), do: formats(country)
+  end
+
+  # Money is written with the country's own fields, except where its language has separators
+  # for money alone: Austria groups amounts with a point and numbers with a space.
+  defp money(country) do
+    plain = %{
+      currency_decimal: country.decimal_separator,
+      currency_group: country.thousands_separator,
+      currency_patterns: %{}
+    }
+
+    case LocaleFormats.get(country.number_format_locale) do
+      %{currency_decimal: decimal, currency_group: group} = formats
+      when decimal != formats.decimal or group != formats.group ->
+        Map.take(formats, Map.keys(plain))
+
+      %{currency_patterns: patterns} ->
+        %{plain | currency_patterns: patterns}
+
+      nil ->
+        plain
+    end
+  end
 end

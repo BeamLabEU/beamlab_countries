@@ -8,13 +8,13 @@ defmodule BeamLabCountries.Currencies do
   ## Examples
 
       iex> BeamLabCountries.Currencies.get("USD")
-      %BeamLabCountries.Currency{code: "USD", name: "US Dollar", name_plural: "US dollars", symbol: "$", symbol_native: "$", decimal_digits: 2}
+      %BeamLabCountries.Currency{code: "USD", name: "US Dollar", name_plural: "US dollars", symbol: "$", symbol_native: "$", decimal_digits: 2, cash_decimal_digits: 2}
 
       iex> BeamLabCountries.Currencies.symbol("EUR")
       "€"
 
       iex> BeamLabCountries.Currencies.for_country("JP")
-      %BeamLabCountries.Currency{code: "JPY", name: "Japanese Yen", name_plural: "Japanese yen", symbol: "¥", symbol_native: "￥", decimal_digits: 0}
+      %BeamLabCountries.Currency{code: "JPY", name: "Japanese Yen", name_plural: "Japanese yen", symbol: "¥", symbol_native: "￥", decimal_digits: 0, cash_decimal_digits: 0}
 
   """
 
@@ -41,7 +41,7 @@ defmodule BeamLabCountries.Currencies do
       "$"
 
       iex> BeamLabCountries.Currencies.get("EUR")
-      %BeamLabCountries.Currency{code: "EUR", name: "Euro", name_plural: "euros", symbol: "€", symbol_native: "€", decimal_digits: 2}
+      %BeamLabCountries.Currency{code: "EUR", name: "Euro", name_plural: "euros", symbol: "€", symbol_native: "€", decimal_digits: 2, cash_decimal_digits: 2}
 
       iex> BeamLabCountries.Currencies.get("INVALID")
       nil
@@ -179,6 +179,33 @@ defmodule BeamLabCountries.Currencies do
     case fetch(code) do
       nil -> nil
       data -> data["decimal_digits"]
+    end
+  end
+
+  @doc """
+  Returns how many decimals cash and everyday prices in the given currency use.
+
+  Never more than `decimal_digits/1`, which is what an exact amount needs: the forint is kept
+  with two decimals and paid without any. Rounding an amount to this loses money that is
+  really there, so use it for prices that are known to be whole.
+
+  ## Examples
+
+      iex> BeamLabCountries.Currencies.cash_decimal_digits("HUF")
+      0
+
+      iex> BeamLabCountries.Currencies.cash_decimal_digits("EUR")
+      2
+
+      iex> BeamLabCountries.Currencies.cash_decimal_digits("INVALID")
+      nil
+
+  """
+  @spec cash_decimal_digits(String.t()) :: non_neg_integer() | nil
+  def cash_decimal_digits(code) do
+    case fetch(code) do
+      nil -> nil
+      data -> data["cash_decimal_digits"]
     end
   end
 
@@ -396,7 +423,8 @@ defmodule BeamLabCountries.Currencies do
       name_plural: data["name_plural"],
       symbol: data["symbol"],
       symbol_native: data["symbol_native"],
-      decimal_digits: data["decimal_digits"]
+      decimal_digits: data["decimal_digits"],
+      cash_decimal_digits: data["cash_decimal_digits"]
     }
   end
 

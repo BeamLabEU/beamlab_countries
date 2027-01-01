@@ -198,6 +198,33 @@ defmodule BeamLabCountries.DataIntegrityTest do
     end
   end
 
+  describe "currency decimals" do
+    alias BeamLabCountries.Currencies
+
+    # ISO 4217, list one of 2026-09-17. Every other currency has two.
+    @none ~w(BIF CLP DJF GNF ISK JPY KMF KRW PYG RWF UGX VND VUV XAF XOF XPF)
+    @three ~w(BHD IQD JOD KWD LYD OMR TND)
+
+    test "decimal_digits are ISO 4217's minor units" do
+      for currency <- Currencies.all() do
+        expected =
+          if currency.code in @none, do: 0, else: if(currency.code in @three, do: 3, else: 2)
+
+        assert currency.decimal_digits == expected, currency.code
+      end
+    end
+
+    test "cash never has more decimals than the currency" do
+      for currency <- Currencies.all() do
+        assert currency.cash_decimal_digits in 0..currency.decimal_digits, currency.code
+      end
+
+      assert %{decimal_digits: 2, cash_decimal_digits: 0} = Currencies.get("HUF")
+      assert %{decimal_digits: 2, cash_decimal_digits: 2} = Currencies.get("EUR")
+      assert %{decimal_digits: 3, cash_decimal_digits: 3} = Currencies.get("KWD")
+    end
+  end
+
   describe "currencies and languages" do
     test "lookups are nil-safe" do
       alias BeamLabCountries.{Currencies, Languages}

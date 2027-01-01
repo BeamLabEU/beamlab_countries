@@ -5,7 +5,8 @@
     "name_plural": "UAE dirhams",
     "symbol": "AED",
     "symbol_native": "د.إ",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "AFN": {
     "code": "AFN",
@@ -13,7 +14,8 @@
     "name_plural": "Afghan Afghanis",
     "symbol": "Af",
     "symbol_native": "؋",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "ALL": {
     "code": "ALL",
@@ -21,7 +23,8 @@
     "name_plural": "Albanian lekë",
     "symbol": "ALL",
     "symbol_native": "Lek",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "AMD": {
     "code": "AMD",
@@ -29,7 +32,8 @@
     "name_plural": "Armenian drams",
     "symbol": "AMD",
     "symbol_native": "դր.",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "ANG": {
     "code": "ANG",
@@ -37,7 +41,8 @@
     "name_plural": "Netherlands Antillean guilders",
     "symbol": "ƒ",
     "symbol_native": "ƒ",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "AOA": {
     "code": "AOA",
@@ -45,7 +50,8 @@
     "name_plural": "Angolan kwanzas",
     "symbol": "Kz",
     "symbol_native": "Kz",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "ARS": {
     "code": "ARS",
@@ -53,7 +59,8 @@
     "name_plural": "Argentine pesos",
     "symbol": "AR$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "AUD": {
     "code": "AUD",
@@ -61,7 +68,8 @@
     "name_plural": "Australian dollars",
     "symbol": "AU$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "AWG": {
     "code": "AWG",
@@ -69,7 +77,8 @@
     "name_plural": "Aruban florin",
     "symbol": "ƒ",
     "symbol_native": "ƒ",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "AZN": {
     "code": "AZN",
@@ -77,7 +86,8 @@
     "name_plural": "Azerbaijani manats",
     "symbol": "man.",
     "symbol_native": "ман.",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "BAM": {
     "code": "BAM",
@@ -85,7 +95,8 @@
     "name_plural": "Bosnia-Herzegovina convertible marks",
     "symbol": "KM",
     "symbol_native": "KM",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "BBD": {
     "code": "BBD",
@@ -93,7 +104,8 @@
     "name_plural": "Barbadian dollars",
     "symbol": "Bds$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "BDT": {
     "code": "BDT",
@@ -101,7 +113,8 @@
     "name_plural": "Bangladeshi takas",
     "symbol": "Tk",
     "symbol_native": "৳",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "BGN": {
     "code": "BGN",
@@ -109,7 +122,8 @@
     "name_plural": "Bulgarian leva",
     "symbol": "BGN",
     "symbol_native": "лв.",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "BHD": {
     "code": "BHD",
@@ -117,7 +131,8 @@
     "name_plural": "Bahraini dinars",
     "symbol": "BD",
     "symbol_native": "د.ب",
-    "decimal_digits": 3
+    "decimal_digits": 3,
+    "cash_decimal_digits": 3
   },
   "BIF": {
     "code": "BIF",
@@ -125,7 +140,8 @@
     "name_plural": "Burundian francs",
     "symbol": "FBu",
     "symbol_native": "FBu",
-    "decimal_digits": 0
+    "decimal_digits": 0,
+    "cash_decimal_digits": 0
   },
   "BMD": {
     "code": "BMD",
@@ -133,7 +149,8 @@
     "name_plural": "Bermudan dollars",
     "symbol": "BD$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "BND": {
     "code": "BND",
@@ -141,7 +158,8 @@
     "name_plural": "Brunei dollars",
     "symbol": "BN$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "BOB": {
     "code": "BOB",
@@ -149,7 +167,8 @@
     "name_plural": "Bolivian bolivianos",
     "symbol": "Bs",
     "symbol_native": "Bs",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "BRL": {
     "code": "BRL",
@@ -157,7 +176,8 @@
     "name_plural": "Brazilian reais",
     "symbol": "R$",
     "symbol_native": "R$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "BSD": {
     "code": "BSD",
@@ -165,7 +185,8 @@
     "name_plural": "Bahamian dollars",
     "symbol": "B$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "BTN": {
     "code": "BTN",
@@ -173,7 +194,8 @@
     "name_plural": "Bhutanese ngultrums",
     "symbol": "Nu.",
     "symbol_native": "Nu.",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "BWP": {
     "code": "BWP",
@@ -181,7 +203,8 @@
     "name_plural": "Botswanan pulas",
     "symbol": "BWP",
     "symbol_native": "P",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "BYN": {
     "code": "BYN",
@@ -189,7 +212,8 @@
     "name_plural": "Belarusian rubles",
     "symbol": "Br",
     "symbol_native": "руб.",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "BZD": {
     "code": "BZD",
@@ -197,7 +221,8 @@
     "name_plural": "Belize dollars",
     "symbol": "BZ$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "CAD": {
     "code": "CAD",
@@ -205,7 +230,8 @@
     "name_plural": "Canadian dollars",
     "symbol": "CA$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "CDF": {
     "code": "CDF",
@@ -213,7 +239,8 @@
     "name_plural": "Congolese francs",
     "symbol": "CDF",
     "symbol_native": "FrCD",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "CHF": {
     "code": "CHF",
@@ -221,7 +248,8 @@
     "name_plural": "Swiss francs",
     "symbol": "CHF",
     "symbol_native": "CHF",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "CLP": {
     "code": "CLP",
@@ -229,7 +257,8 @@
     "name_plural": "Chilean pesos",
     "symbol": "CL$",
     "symbol_native": "$",
-    "decimal_digits": 0
+    "decimal_digits": 0,
+    "cash_decimal_digits": 0
   },
   "CNY": {
     "code": "CNY",
@@ -237,7 +266,8 @@
     "name_plural": "Chinese yuan",
     "symbol": "CN¥",
     "symbol_native": "¥",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "COP": {
     "code": "COP",
@@ -245,7 +275,8 @@
     "name_plural": "Colombian pesos",
     "symbol": "CO$",
     "symbol_native": "$",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "CRC": {
     "code": "CRC",
@@ -253,7 +284,8 @@
     "name_plural": "Costa Rican colóns",
     "symbol": "₡",
     "symbol_native": "₡",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "CUP": {
     "code": "CUP",
@@ -261,7 +293,8 @@
     "name_plural": "Cuban pesos",
     "symbol": "$MN",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "CVE": {
     "code": "CVE",
@@ -269,7 +302,8 @@
     "name_plural": "Cape Verdean escudos",
     "symbol": "CV$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "CZK": {
     "code": "CZK",
@@ -277,7 +311,8 @@
     "name_plural": "Czech koruny",
     "symbol": "Kč",
     "symbol_native": "Kč",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "DJF": {
     "code": "DJF",
@@ -285,7 +320,8 @@
     "name_plural": "Djiboutian francs",
     "symbol": "Fdj",
     "symbol_native": "Fdj",
-    "decimal_digits": 0
+    "decimal_digits": 0,
+    "cash_decimal_digits": 0
   },
   "DKK": {
     "code": "DKK",
@@ -293,7 +329,8 @@
     "name_plural": "Danish kroner",
     "symbol": "Dkr",
     "symbol_native": "kr",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "DOP": {
     "code": "DOP",
@@ -301,7 +338,8 @@
     "name_plural": "Dominican pesos",
     "symbol": "RD$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "DZD": {
     "code": "DZD",
@@ -309,7 +347,8 @@
     "name_plural": "Algerian dinars",
     "symbol": "DA",
     "symbol_native": "د.ج",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "EGP": {
     "code": "EGP",
@@ -317,7 +356,8 @@
     "name_plural": "Egyptian pounds",
     "symbol": "EGP",
     "symbol_native": "ج.م",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "ERN": {
     "code": "ERN",
@@ -325,7 +365,8 @@
     "name_plural": "Eritrean nakfas",
     "symbol": "Nfk",
     "symbol_native": "Nfk",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "ETB": {
     "code": "ETB",
@@ -333,7 +374,8 @@
     "name_plural": "Ethiopian birrs",
     "symbol": "Br",
     "symbol_native": "Br",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "EUR": {
     "code": "EUR",
@@ -341,7 +383,8 @@
     "name_plural": "euros",
     "symbol": "€",
     "symbol_native": "€",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "FJD": {
     "code": "FJD",
@@ -349,7 +392,8 @@
     "name_plural": "Fijian dollars",
     "symbol": "FJ$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "FKP": {
     "code": "FKP",
@@ -357,7 +401,8 @@
     "name_plural": "Falkland Islands pounds",
     "symbol": "FK£",
     "symbol_native": "£",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "GBP": {
     "code": "GBP",
@@ -365,7 +410,8 @@
     "name_plural": "British pounds",
     "symbol": "£",
     "symbol_native": "£",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "GEL": {
     "code": "GEL",
@@ -373,7 +419,8 @@
     "name_plural": "Georgian laris",
     "symbol": "GEL",
     "symbol_native": "₾",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "GHS": {
     "code": "GHS",
@@ -381,7 +428,8 @@
     "name_plural": "Ghanaian cedis",
     "symbol": "GH₵",
     "symbol_native": "₵",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "GIP": {
     "code": "GIP",
@@ -389,7 +437,8 @@
     "name_plural": "Gibraltar pounds",
     "symbol": "£",
     "symbol_native": "£",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "GMD": {
     "code": "GMD",
@@ -397,7 +446,8 @@
     "name_plural": "Gambian dalasis",
     "symbol": "D",
     "symbol_native": "D",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "GNF": {
     "code": "GNF",
@@ -405,7 +455,8 @@
     "name_plural": "Guinean francs",
     "symbol": "FG",
     "symbol_native": "FG",
-    "decimal_digits": 0
+    "decimal_digits": 0,
+    "cash_decimal_digits": 0
   },
   "GTQ": {
     "code": "GTQ",
@@ -413,7 +464,8 @@
     "name_plural": "Guatemalan quetzals",
     "symbol": "GTQ",
     "symbol_native": "Q",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "GYD": {
     "code": "GYD",
@@ -421,7 +473,8 @@
     "name_plural": "Guyanaese dollars",
     "symbol": "GY$",
     "symbol_native": "$",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "HKD": {
     "code": "HKD",
@@ -429,7 +482,8 @@
     "name_plural": "Hong Kong dollars",
     "symbol": "HK$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "HNL": {
     "code": "HNL",
@@ -437,7 +491,8 @@
     "name_plural": "Honduran lempiras",
     "symbol": "HNL",
     "symbol_native": "L",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "HRK": {
     "code": "HRK",
@@ -445,7 +500,8 @@
     "name_plural": "Croatian kunas",
     "symbol": "kn",
     "symbol_native": "kn",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "HTG": {
     "code": "HTG",
@@ -453,7 +509,8 @@
     "name_plural": "Haitian gourdes",
     "symbol": "G",
     "symbol_native": "G",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "HUF": {
     "code": "HUF",
@@ -461,7 +518,8 @@
     "name_plural": "Hungarian forints",
     "symbol": "Ft",
     "symbol_native": "Ft",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "IDR": {
     "code": "IDR",
@@ -469,7 +527,8 @@
     "name_plural": "Indonesian rupiahs",
     "symbol": "Rp",
     "symbol_native": "Rp",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "ILS": {
     "code": "ILS",
@@ -477,7 +536,8 @@
     "name_plural": "Israeli new shekels",
     "symbol": "₪",
     "symbol_native": "₪",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "INR": {
     "code": "INR",
@@ -485,7 +545,8 @@
     "name_plural": "Indian rupees",
     "symbol": "₹",
     "symbol_native": "₹",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "IQD": {
     "code": "IQD",
@@ -493,7 +554,8 @@
     "name_plural": "Iraqi dinars",
     "symbol": "IQD",
     "symbol_native": "د.ع",
-    "decimal_digits": 0
+    "decimal_digits": 3,
+    "cash_decimal_digits": 0
   },
   "IRR": {
     "code": "IRR",
@@ -501,7 +563,8 @@
     "name_plural": "Iranian rials",
     "symbol": "IRR",
     "symbol_native": "﷼",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "ISK": {
     "code": "ISK",
@@ -509,7 +572,8 @@
     "name_plural": "Icelandic krónur",
     "symbol": "Ikr",
     "symbol_native": "kr",
-    "decimal_digits": 0
+    "decimal_digits": 0,
+    "cash_decimal_digits": 0
   },
   "JMD": {
     "code": "JMD",
@@ -517,7 +581,8 @@
     "name_plural": "Jamaican dollars",
     "symbol": "J$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "JOD": {
     "code": "JOD",
@@ -525,7 +590,8 @@
     "name_plural": "Jordanian dinars",
     "symbol": "JD",
     "symbol_native": "د.أ",
-    "decimal_digits": 3
+    "decimal_digits": 3,
+    "cash_decimal_digits": 3
   },
   "JPY": {
     "code": "JPY",
@@ -533,7 +599,8 @@
     "name_plural": "Japanese yen",
     "symbol": "¥",
     "symbol_native": "￥",
-    "decimal_digits": 0
+    "decimal_digits": 0,
+    "cash_decimal_digits": 0
   },
   "KES": {
     "code": "KES",
@@ -541,7 +608,8 @@
     "name_plural": "Kenyan shillings",
     "symbol": "Ksh",
     "symbol_native": "Ksh",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "KGS": {
     "code": "KGS",
@@ -549,7 +617,8 @@
     "name_plural": "Kyrgystani soms",
     "symbol": "KGS",
     "symbol_native": "сом",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "KHR": {
     "code": "KHR",
@@ -557,7 +626,8 @@
     "name_plural": "Cambodian riels",
     "symbol": "KHR",
     "symbol_native": "៛",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "KMF": {
     "code": "KMF",
@@ -565,7 +635,8 @@
     "name_plural": "Comorian francs",
     "symbol": "CF",
     "symbol_native": "FC",
-    "decimal_digits": 0
+    "decimal_digits": 0,
+    "cash_decimal_digits": 0
   },
   "KPW": {
     "code": "KPW",
@@ -573,7 +644,8 @@
     "name_plural": "North Korean won",
     "symbol": "₩",
     "symbol_native": "₩",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "KRW": {
     "code": "KRW",
@@ -581,7 +653,8 @@
     "name_plural": "South Korean won",
     "symbol": "₩",
     "symbol_native": "₩",
-    "decimal_digits": 0
+    "decimal_digits": 0,
+    "cash_decimal_digits": 0
   },
   "KWD": {
     "code": "KWD",
@@ -589,7 +662,8 @@
     "name_plural": "Kuwaiti dinars",
     "symbol": "KD",
     "symbol_native": "د.ك",
-    "decimal_digits": 3
+    "decimal_digits": 3,
+    "cash_decimal_digits": 3
   },
   "KYD": {
     "code": "KYD",
@@ -597,7 +671,8 @@
     "name_plural": "Cayman Islands dollars",
     "symbol": "CI$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "KZT": {
     "code": "KZT",
@@ -605,7 +680,8 @@
     "name_plural": "Kazakhstani tenges",
     "symbol": "KZT",
     "symbol_native": "₸",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "LAK": {
     "code": "LAK",
@@ -613,7 +689,8 @@
     "name_plural": "Laotian kips",
     "symbol": "₭N",
     "symbol_native": "₭",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "LBP": {
     "code": "LBP",
@@ -621,7 +698,8 @@
     "name_plural": "Lebanese pounds",
     "symbol": "L£",
     "symbol_native": "ل.ل",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "LKR": {
     "code": "LKR",
@@ -629,7 +707,8 @@
     "name_plural": "Sri Lankan rupees",
     "symbol": "SLRs",
     "symbol_native": "රු",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "LRD": {
     "code": "LRD",
@@ -637,7 +716,8 @@
     "name_plural": "Liberian dollars",
     "symbol": "L$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "LSL": {
     "code": "LSL",
@@ -645,7 +725,8 @@
     "name_plural": "Lesotho lotis",
     "symbol": "LSL",
     "symbol_native": "M",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "LYD": {
     "code": "LYD",
@@ -653,7 +734,8 @@
     "name_plural": "Libyan dinars",
     "symbol": "LD",
     "symbol_native": "د.ل",
-    "decimal_digits": 3
+    "decimal_digits": 3,
+    "cash_decimal_digits": 3
   },
   "MAD": {
     "code": "MAD",
@@ -661,7 +743,8 @@
     "name_plural": "Moroccan dirhams",
     "symbol": "MAD",
     "symbol_native": "د.م.",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "MDL": {
     "code": "MDL",
@@ -669,7 +752,8 @@
     "name_plural": "Moldovan lei",
     "symbol": "MDL",
     "symbol_native": "L",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "MGA": {
     "code": "MGA",
@@ -677,7 +761,8 @@
     "name_plural": "Malagasy ariaries",
     "symbol": "MGA",
     "symbol_native": "Ar",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "MKD": {
     "code": "MKD",
@@ -685,7 +770,8 @@
     "name_plural": "Macedonian denari",
     "symbol": "MKD",
     "symbol_native": "ден",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "MMK": {
     "code": "MMK",
@@ -693,7 +779,8 @@
     "name_plural": "Myanmar kyats",
     "symbol": "MMK",
     "symbol_native": "K",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "MNT": {
     "code": "MNT",
@@ -701,7 +788,8 @@
     "name_plural": "Mongolian tugriks",
     "symbol": "₮",
     "symbol_native": "₮",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "MOP": {
     "code": "MOP",
@@ -709,7 +797,8 @@
     "name_plural": "Macanese patacas",
     "symbol": "MOP$",
     "symbol_native": "MOP$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "MRU": {
     "code": "MRU",
@@ -717,7 +806,8 @@
     "name_plural": "Mauritanian ouguiyas",
     "symbol": "UM",
     "symbol_native": "أ.م",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "MUR": {
     "code": "MUR",
@@ -725,7 +815,8 @@
     "name_plural": "Mauritian rupees",
     "symbol": "MURs",
     "symbol_native": "₨",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "MVR": {
     "code": "MVR",
@@ -733,7 +824,8 @@
     "name_plural": "Maldivian rufiyaas",
     "symbol": "Rf",
     "symbol_native": "ރ.",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "MWK": {
     "code": "MWK",
@@ -741,7 +833,8 @@
     "name_plural": "Malawian kwachas",
     "symbol": "MK",
     "symbol_native": "MK",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "MXN": {
     "code": "MXN",
@@ -749,7 +842,8 @@
     "name_plural": "Mexican pesos",
     "symbol": "MX$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "MYR": {
     "code": "MYR",
@@ -757,7 +851,8 @@
     "name_plural": "Malaysian ringgits",
     "symbol": "RM",
     "symbol_native": "RM",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "MZN": {
     "code": "MZN",
@@ -765,7 +860,8 @@
     "name_plural": "Mozambican meticals",
     "symbol": "MTn",
     "symbol_native": "MTn",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "NAD": {
     "code": "NAD",
@@ -773,7 +869,8 @@
     "name_plural": "Namibian dollars",
     "symbol": "N$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "NGN": {
     "code": "NGN",
@@ -781,7 +878,8 @@
     "name_plural": "Nigerian nairas",
     "symbol": "₦",
     "symbol_native": "₦",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "NIO": {
     "code": "NIO",
@@ -789,7 +887,8 @@
     "name_plural": "Nicaraguan córdobas",
     "symbol": "C$",
     "symbol_native": "C$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "NOK": {
     "code": "NOK",
@@ -797,7 +896,8 @@
     "name_plural": "Norwegian kroner",
     "symbol": "Nkr",
     "symbol_native": "kr",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "NPR": {
     "code": "NPR",
@@ -805,7 +905,8 @@
     "name_plural": "Nepalese rupees",
     "symbol": "NPRs",
     "symbol_native": "नेरू",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "NZD": {
     "code": "NZD",
@@ -813,7 +914,8 @@
     "name_plural": "New Zealand dollars",
     "symbol": "NZ$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "OMR": {
     "code": "OMR",
@@ -821,7 +923,8 @@
     "name_plural": "Omani rials",
     "symbol": "OMR",
     "symbol_native": "ر.ع.",
-    "decimal_digits": 3
+    "decimal_digits": 3,
+    "cash_decimal_digits": 3
   },
   "PAB": {
     "code": "PAB",
@@ -829,7 +932,8 @@
     "name_plural": "Panamanian balboas",
     "symbol": "B/.",
     "symbol_native": "B/.",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "PEN": {
     "code": "PEN",
@@ -837,7 +941,8 @@
     "name_plural": "Peruvian soles",
     "symbol": "S/.",
     "symbol_native": "S/.",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "PGK": {
     "code": "PGK",
@@ -845,7 +950,8 @@
     "name_plural": "Papua New Guinean kinas",
     "symbol": "K",
     "symbol_native": "K",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "PHP": {
     "code": "PHP",
@@ -853,7 +959,8 @@
     "name_plural": "Philippine pesos",
     "symbol": "₱",
     "symbol_native": "₱",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "PKR": {
     "code": "PKR",
@@ -861,7 +968,8 @@
     "name_plural": "Pakistani rupees",
     "symbol": "PKRs",
     "symbol_native": "₨",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "PLN": {
     "code": "PLN",
@@ -869,7 +977,8 @@
     "name_plural": "Polish zlotys",
     "symbol": "zł",
     "symbol_native": "zł",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "PYG": {
     "code": "PYG",
@@ -877,7 +986,8 @@
     "name_plural": "Paraguayan guaranis",
     "symbol": "₲",
     "symbol_native": "₲",
-    "decimal_digits": 0
+    "decimal_digits": 0,
+    "cash_decimal_digits": 0
   },
   "QAR": {
     "code": "QAR",
@@ -885,7 +995,8 @@
     "name_plural": "Qatari rials",
     "symbol": "QR",
     "symbol_native": "ر.ق",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "RON": {
     "code": "RON",
@@ -893,7 +1004,8 @@
     "name_plural": "Romanian lei",
     "symbol": "RON",
     "symbol_native": "lei",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "RSD": {
     "code": "RSD",
@@ -901,7 +1013,8 @@
     "name_plural": "Serbian dinars",
     "symbol": "din.",
     "symbol_native": "дин.",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "RUB": {
     "code": "RUB",
@@ -909,7 +1022,8 @@
     "name_plural": "Russian rubles",
     "symbol": "RUB",
     "symbol_native": "₽",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "RWF": {
     "code": "RWF",
@@ -917,7 +1031,8 @@
     "name_plural": "Rwandan francs",
     "symbol": "RWF",
     "symbol_native": "FR",
-    "decimal_digits": 0
+    "decimal_digits": 0,
+    "cash_decimal_digits": 0
   },
   "SAR": {
     "code": "SAR",
@@ -925,7 +1040,8 @@
     "name_plural": "Saudi riyals",
     "symbol": "SR",
     "symbol_native": "ر.س",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "SBD": {
     "code": "SBD",
@@ -933,7 +1049,8 @@
     "name_plural": "Solomon Islands dollars",
     "symbol": "SI$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "SCR": {
     "code": "SCR",
@@ -941,7 +1058,8 @@
     "name_plural": "Seychellois rupees",
     "symbol": "SRe",
     "symbol_native": "₨",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "SDG": {
     "code": "SDG",
@@ -949,7 +1067,8 @@
     "name_plural": "Sudanese pounds",
     "symbol": "SDG",
     "symbol_native": "ج.س.",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "SEK": {
     "code": "SEK",
@@ -957,7 +1076,8 @@
     "name_plural": "Swedish kronor",
     "symbol": "Skr",
     "symbol_native": "kr",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "SGD": {
     "code": "SGD",
@@ -965,7 +1085,8 @@
     "name_plural": "Singapore dollars",
     "symbol": "S$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "SHP": {
     "code": "SHP",
@@ -973,7 +1094,8 @@
     "name_plural": "Saint Helena pounds",
     "symbol": "£",
     "symbol_native": "£",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "SLE": {
     "code": "SLE",
@@ -981,7 +1103,8 @@
     "name_plural": "Sierra Leonean leones",
     "symbol": "Le",
     "symbol_native": "Le",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "SOS": {
     "code": "SOS",
@@ -989,7 +1112,8 @@
     "name_plural": "Somali shillings",
     "symbol": "Ssh",
     "symbol_native": "Ssh",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "SRD": {
     "code": "SRD",
@@ -997,7 +1121,8 @@
     "name_plural": "Surinamese dollars",
     "symbol": "SR$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "SSP": {
     "code": "SSP",
@@ -1005,7 +1130,8 @@
     "name_plural": "South Sudanese pounds",
     "symbol": "SS£",
     "symbol_native": "£",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "STN": {
     "code": "STN",
@@ -1013,7 +1139,8 @@
     "name_plural": "São Tomé and Príncipe dobras",
     "symbol": "Db",
     "symbol_native": "Db",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "SYP": {
     "code": "SYP",
@@ -1021,7 +1148,8 @@
     "name_plural": "Syrian pounds",
     "symbol": "SY£",
     "symbol_native": "ل.س",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "SZL": {
     "code": "SZL",
@@ -1029,7 +1157,8 @@
     "name_plural": "Swazi emalangeni",
     "symbol": "SZL",
     "symbol_native": "E",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "THB": {
     "code": "THB",
@@ -1037,7 +1166,8 @@
     "name_plural": "Thai baht",
     "symbol": "฿",
     "symbol_native": "฿",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "TJS": {
     "code": "TJS",
@@ -1045,7 +1175,8 @@
     "name_plural": "Tajikistani somonis",
     "symbol": "TJS",
     "symbol_native": "смн",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "TMT": {
     "code": "TMT",
@@ -1053,7 +1184,8 @@
     "name_plural": "Turkmenistani manat",
     "symbol": "TMT",
     "symbol_native": "T",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "TND": {
     "code": "TND",
@@ -1061,7 +1193,8 @@
     "name_plural": "Tunisian dinars",
     "symbol": "DT",
     "symbol_native": "د.ت",
-    "decimal_digits": 3
+    "decimal_digits": 3,
+    "cash_decimal_digits": 3
   },
   "TOP": {
     "code": "TOP",
@@ -1069,7 +1202,8 @@
     "name_plural": "Tongan paʻanga",
     "symbol": "T$",
     "symbol_native": "T$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "TRY": {
     "code": "TRY",
@@ -1077,7 +1211,8 @@
     "name_plural": "Turkish liras",
     "symbol": "TL",
     "symbol_native": "₺",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "TTD": {
     "code": "TTD",
@@ -1085,7 +1220,8 @@
     "name_plural": "Trinidad and Tobago dollars",
     "symbol": "TT$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "TWD": {
     "code": "TWD",
@@ -1093,7 +1229,8 @@
     "name_plural": "New Taiwan dollars",
     "symbol": "NT$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "TZS": {
     "code": "TZS",
@@ -1101,7 +1238,8 @@
     "name_plural": "Tanzanian shillings",
     "symbol": "TSh",
     "symbol_native": "TSh",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "UAH": {
     "code": "UAH",
@@ -1109,7 +1247,8 @@
     "name_plural": "Ukrainian hryvnias",
     "symbol": "₴",
     "symbol_native": "₴",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "UGX": {
     "code": "UGX",
@@ -1117,7 +1256,8 @@
     "name_plural": "Ugandan shillings",
     "symbol": "USh",
     "symbol_native": "USh",
-    "decimal_digits": 0
+    "decimal_digits": 0,
+    "cash_decimal_digits": 0
   },
   "USD": {
     "code": "USD",
@@ -1125,7 +1265,8 @@
     "name_plural": "US dollars",
     "symbol": "$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "UYU": {
     "code": "UYU",
@@ -1133,7 +1274,8 @@
     "name_plural": "Uruguayan pesos",
     "symbol": "$U",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "UZS": {
     "code": "UZS",
@@ -1141,7 +1283,8 @@
     "name_plural": "Uzbekistani som",
     "symbol": "UZS",
     "symbol_native": "сўм",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "VES": {
     "code": "VES",
@@ -1149,7 +1292,8 @@
     "name_plural": "Venezuelan bolívars",
     "symbol": "Bs.",
     "symbol_native": "Bs.",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "VND": {
     "code": "VND",
@@ -1157,7 +1301,8 @@
     "name_plural": "Vietnamese dong",
     "symbol": "₫",
     "symbol_native": "₫",
-    "decimal_digits": 0
+    "decimal_digits": 0,
+    "cash_decimal_digits": 0
   },
   "VUV": {
     "code": "VUV",
@@ -1165,7 +1310,8 @@
     "name_plural": "Vanuatu vatus",
     "symbol": "VT",
     "symbol_native": "VT",
-    "decimal_digits": 0
+    "decimal_digits": 0,
+    "cash_decimal_digits": 0
   },
   "WST": {
     "code": "WST",
@@ -1173,7 +1319,8 @@
     "name_plural": "Samoan tala",
     "symbol": "WS$",
     "symbol_native": "T",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "XAF": {
     "code": "XAF",
@@ -1181,7 +1328,8 @@
     "name_plural": "Central African CFA francs",
     "symbol": "FCFA",
     "symbol_native": "FCFA",
-    "decimal_digits": 0
+    "decimal_digits": 0,
+    "cash_decimal_digits": 0
   },
   "XCD": {
     "code": "XCD",
@@ -1189,7 +1337,8 @@
     "name_plural": "East Caribbean dollars",
     "symbol": "EC$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "XCG": {
     "code": "XCG",
@@ -1197,7 +1346,8 @@
     "name_plural": "Caribbean guilders",
     "symbol": "Cg",
     "symbol_native": "Cg",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "XOF": {
     "code": "XOF",
@@ -1205,7 +1355,8 @@
     "name_plural": "West African CFA francs",
     "symbol": "CFA",
     "symbol_native": "CFA",
-    "decimal_digits": 0
+    "decimal_digits": 0,
+    "cash_decimal_digits": 0
   },
   "XPF": {
     "code": "XPF",
@@ -1213,7 +1364,8 @@
     "name_plural": "CFP francs",
     "symbol": "CFPF",
     "symbol_native": "FCFP",
-    "decimal_digits": 0
+    "decimal_digits": 0,
+    "cash_decimal_digits": 0
   },
   "YER": {
     "code": "YER",
@@ -1221,7 +1373,8 @@
     "name_plural": "Yemeni rials",
     "symbol": "YR",
     "symbol_native": "ر.ي",
-    "decimal_digits": 0
+    "decimal_digits": 2,
+    "cash_decimal_digits": 0
   },
   "ZAR": {
     "code": "ZAR",
@@ -1229,7 +1382,8 @@
     "name_plural": "South African rand",
     "symbol": "R",
     "symbol_native": "R",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "ZMW": {
     "code": "ZMW",
@@ -1237,7 +1391,8 @@
     "name_plural": "Zambian kwachas",
     "symbol": "ZK",
     "symbol_native": "ZK",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "ZWG": {
     "code": "ZWG",
@@ -1245,7 +1400,8 @@
     "name_plural": "Zimbabwe Gold",
     "symbol": "ZiG",
     "symbol_native": "ZiG",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   },
   "ZWL": {
     "code": "ZWL",
@@ -1253,6 +1409,7 @@
     "name_plural": "Zimbabwean dollars",
     "symbol": "ZWL$",
     "symbol_native": "$",
-    "decimal_digits": 2
+    "decimal_digits": 2,
+    "cash_decimal_digits": 2
   }
 }

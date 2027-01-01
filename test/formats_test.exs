@@ -119,6 +119,7 @@ defmodule BeamLabCountries.FormatsTest do
 
     test ":native selects the native symbol" do
       assert Formats.format_currency("JP", 1, native: true) == "￥1"
+      assert Formats.format_currency("SE", 1, native: true) == "1,00\u00A0kr"
     end
 
     test "returns nil for unknown country or currency" do
@@ -147,6 +148,185 @@ defmodule BeamLabCountries.FormatsTest do
       country = %{BeamLabCountries.get("DE") | currency_code: nil}
       assert Formats.format_currency(country, 1) == nil
       assert Formats.format_currency(country, 1, currency: "EUR") == "1,00\u00A0€"
+    end
+  end
+
+  describe "{:locale, code}" do
+    test "is a language, where the same letters alone are a country" do
+      assert Formats.format_date({:locale, "et"}, ~D[2026-03-07]) == "07.03.2026"
+      assert Formats.format_date("et", ~D[2026-03-07]) == "07/03/2026"
+      assert Formats.format_number({:locale, "et"}, 1234.5) == "1\u00A0234,50"
+      assert Formats.format_number("et", 1234.5) == "1,234.50"
+    end
+
+    test "a region can have formats of its own" do
+      amount = Decimal.new("12345.5")
+
+      for {locale, expected} <- [
+            {"pt", "€\u00A012.345,50"},
+            {"pt-PT", "12\u00A0345,50\u00A0€"},
+            {"de", "12.345,50\u00A0€"},
+            {"de-CH", "EUR\u00A012'345.50"},
+            {"en", "€12,345.50"}
+          ] do
+        assert Formats.format_currency({:locale, locale}, amount, currency: "EUR") == expected,
+               locale
+      end
+    end
+
+    test "case, underscores and spaces around the code do not matter" do
+      for code <- ["pt-PT", "pt_PT", "PT-pt", " pt-PT "] do
+        assert Formats.format_number({:locale, code}, 12_345) == "12\u00A0345"
+      end
+    end
+
+    test "a region without formats takes the language's" do
+      assert Formats.format_number({:locale, "en-JP"}, 1234.5) == "1,234.50"
+      assert Formats.format_number({:locale, "pt-BR"}, 1234.5) == "1.234,50"
+    end
+
+    test "old codes and regions written in another script find theirs" do
+      assert Formats.format_date({:locale, "iw"}, ~D[2026-03-07]) ==
+               Formats.format_date({:locale, "he"}, ~D[2026-03-07])
+
+      # Taiwan reads Traditional Chinese, where a bare dollar sign is its own.
+      assert Formats.format_currency({:locale, "zh-TW"}, 5, currency: "TWD") == "$5.00"
+      assert Formats.format_currency({:locale, "zh-CN"}, 5, currency: "TWD") == "NT$5.00"
+    end
+
+    test "has no currency of its own" do
+      assert Formats.format_currency({:locale, "et"}, 1) == nil
+      assert Formats.format_currency({:locale, "et"}, 1, currency: "NOPE") == nil
+    end
+
+    test "nil for anything that is not a known language" do
+      for code <- ["xx", "xx-EE", "", "-", "-et", nil, :et, 1] do
+        assert Formats.format_number({:locale, code}, 1) == nil, inspect(code)
+        assert Formats.format_date({:locale, code}, ~D[2026-03-07]) == nil, inspect(code)
+        assert Formats.format_currency({:locale, code}, 1, currency: "EUR") == nil, inspect(code)
+      end
+    end
+
+    test "every country writes as its own locale does" do
+      for c <- BeamLabCountries.all() do
+        locale = {:locale, c.number_format_locale}
+        assert Formats.format_number(c, 12_345.5) == Formats.format_number(locale, 12_345.5)
+
+        assert Formats.format_date(c, ~D[2026-03-07]) ==
+                 Formats.format_date(locale, ~D[2026-03-07])
+
+        for code <- ["EUR", "USD", "CHF"] do
+          assert Formats.format_currency(c, 12_345.5, currency: code) ==
+                   Formats.format_currency(locale, 12_345.5, currency: code),
+                 "#{c.alpha2} #{code}"
+        end
+      end
+    end
+  end
+
+  describe "currency signs" do
+    test "are the ones the language uses" do
+      for {source, currency, expected} <- [
+            {{:locale, "ru"}, "RUB", "5,00\u00A0₽"},
+            {{:locale, "en"}, "RUB", "RUB\u00A05.00"},
+            {{:locale, "uk"}, "UAH", "5,00\u00A0₴"},
+            {{:locale, "pl"}, "PLN", "5,00\u00A0zł"},
+            {{:locale, "en"}, "CNY", "CN¥5.00"},
+            {{:locale, "zh"}, "CNY", "¥5.00"},
+            {"SE", "SEK", "5,00\u00A0kr"},
+            {"US", "SEK", "SEK\u00A05.00"},
+            {"US", "USD", "$5.00"},
+            {"CA", "CAD", "$5.00"},
+            {"CA", "USD", "US$5.00"}
+          ] do
+        assert Formats.format_currency(source, 5, currency: currency) == expected
+      end
+    end
+
+    test "a letter never touches the amount, a symbol may" do
+      assert Formats.format_currency("US", 5, currency: "CHF") == "CHF\u00A05.00"
+      assert Formats.format_currency("US", -5, currency: "CHF") == "-CHF\u00A05.00"
+      assert Formats.format_currency("ZA", 5) == "R\u00A05,00"
+      assert Formats.format_currency("BR", 5) == "R$\u00A05,00"
+      assert Formats.format_currency("KH", 5) == "5.00៛"
+      assert Formats.format_currency("US", 5, currency: "SEK", native: true) == "kr\u00A05.00"
+    end
+
+    test "no country and language writes an invisible or a doubled sign" do
+      codes = BeamLabCountries.Currencies.all_codes()
+
+      for c <- BeamLabCountries.all(), code <- codes do
+        text = Formats.format_currency(c, 5, currency: code)
+        assert text =~ ~r/[^\s\d.,'’\x{200B}]/u, "#{c.alpha2} #{code}: #{inspect(text)}"
+        refute text =~ "{{", "#{c.alpha2} #{code}"
+      end
+    end
+
+    test "money can have separators and patterns of its own" do
+      assert Formats.format_number("AT", 12_345.5) == "12\u00A0345,50"
+      assert Formats.format_currency("AT", 12_345.5) == "€\u00A012.345,50"
+      assert Formats.format_currency({:locale, "fr-CH"}, 5, currency: "CHF") == "5.00\u00A0CHF"
+      # English in Germany puts the euro sign first and other signs last.
+      assert Formats.format_currency({:locale, "en-DE"}, 5, currency: "EUR") == "€5,00"
+      assert Formats.format_currency({:locale, "en-DE"}, 5, currency: "USD") == "5,00\u00A0US$"
+    end
+
+    test "a country struct's own fields are used" do
+      country = %{
+        BeamLabCountries.get("DE")
+        | thousands_separator: "'",
+          number_format_locale: nil
+      }
+
+      assert Formats.format_currency(country, 1234, currency: "EUR") == "1'234,00\u00A0EUR"
+    end
+  end
+
+  describe "format_currency/3 decimals" do
+    test "default to the currency's own, so no amount is rounded away" do
+      assert Formats.format_currency("HU", Decimal.new("12.75")) == "12,75\u00A0Ft"
+
+      assert Formats.format_currency("US", Decimal.new("1.234"), currency: "KWD") ==
+               "KWD\u00A01.234"
+
+      assert Formats.format_currency("JP", 1234.4) == "¥1,234"
+    end
+
+    test ":decimals sets them" do
+      assert Formats.format_currency("US", 5, decimals: 0) == "$5"
+      assert Formats.format_currency("US", Decimal.new("1.005"), decimals: 3) == "$1.005"
+    end
+
+    test ":max_decimals rounds further and drops zeros down to :decimals" do
+      for {amount, opts, expected} <- [
+            {"0.000031234", [max_decimals: 5], "$0.00003"},
+            {"1.5", [max_decimals: 5], "$1.50"},
+            {"1.23456", [max_decimals: 4], "$1.2346"},
+            {"1200", [decimals: 0, max_decimals: 4], "$1,200"},
+            {"1200.10", [decimals: 0, max_decimals: 4], "$1,200.1"},
+            {"-0.000001", [max_decimals: 4], "$0.00"},
+            {"100", [decimals: 0, max_decimals: 2], "$100"},
+            {"1.5", [max_decimals: 1], "$1.50"}
+          ] do
+        assert Formats.format_currency("US", Decimal.new(amount), opts) == expected
+      end
+    end
+
+    test "the language's own mark is dropped with the last zero" do
+      assert Formats.format_currency("DE", 5, decimals: 0, max_decimals: 3) == "5\u00A0€"
+    end
+
+    test "integers and floats take the same options" do
+      assert Formats.format_currency("US", 3, max_decimals: 5) == "$3.00"
+      assert Formats.format_currency("US", 0.00003, max_decimals: 5) == "$0.00003"
+    end
+
+    test "invalid values raise" do
+      for key <- [:decimals, :max_decimals], value <- [-1, 16, 1.5, nil, "2"] do
+        assert_raise ArgumentError, ~r/#{key}.*0\.\.15/, fn ->
+          Formats.format_currency("US", 1, [{key, value}])
+        end
+      end
     end
   end
 

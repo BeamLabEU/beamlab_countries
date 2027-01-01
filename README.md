@@ -168,6 +168,50 @@ Formats.format_number("XX", 1)
 # nil
 ```
 
+Pass `{:locale, code}` to write for a language instead of a country. The tuple is needed because
+the codes overlap: `"et"` alone is Ethiopia. A language has no currency of its own, so name one:
+
+```elixir
+Formats.format_number({:locale, "et"}, 1234.5)
+# "1\u00A0234,50"
+
+Formats.format_date({:locale, "pt-PT"}, ~D[2026-03-07])
+# "07/03/2026"
+
+Formats.format_currency({:locale, "ru"}, 5, currency: "RUB")
+# "5,00\u00A0₽"
+
+Formats.format_currency({:locale, "en"}, 5, currency: "RUB")
+# "RUB\u00A05.00"
+```
+
+Currency signs are the ones the language itself uses. Where it has no clear sign, the code is
+written, and a letter never touches the amount (`CHF 5.00`).
+
+`:decimals` and `:max_decimals` change the number of decimals of an amount:
+
+```elixir
+Formats.format_currency("US", Decimal.new("0.00003"), max_decimals: 5)
+# "$0.00003"
+
+Formats.format_currency("US", Decimal.new("1.5"), max_decimals: 5)
+# "$1.50"
+
+# Whole prices without ",00", others with what they have
+Formats.format_currency("HU", 1234, decimals: 0, max_decimals: 2)
+# "1\u00A0234\u00A0Ft"
+```
+
+A currency has two numbers of decimals: `decimal_digits` (ISO 4217, what an exact amount needs and
+what `format_currency/3` uses) and `cash_decimal_digits` (what cash and everyday prices use):
+
+```elixir
+BeamLabCountries.Currencies.decimal_digits("HUF")
+# 2
+BeamLabCountries.Currencies.cash_decimal_digits("HUF")
+# 0
+```
+
 Prices and invoice totals should be `Decimal`s. They are formatted exactly, never through a float
 (`Decimal` is not a dependency of this library, add it to yours):
 
