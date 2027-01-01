@@ -52,7 +52,7 @@ defmodule BeamLabCountries.Formats do
 
   ## Options
 
-    * `:decimals` - digits after the decimal separator, from `0` to `15`.
+    * `:decimals` - digits after the decimal separator, from `0` to `30` (`15` for a float).
       Default: `0` for integers, `2` for floats, and for a `Decimal` the number of
       decimal places it already has. Floats and decimals are rounded (half away from zero),
       integers are padded with zeros.
@@ -83,7 +83,7 @@ defmodule BeamLabCountries.Formats do
       iex> BeamLabCountries.Formats.format_number("XX", 1)
       nil
 
-  Raises `ArgumentError` for a `:decimals` outside `0..15`, and for a `Decimal` that is
+  Raises `ArgumentError` for a `:decimals` outside that range, and for a `Decimal` that is
   `NaN` or infinite. Integers and decimals keep their full precision; floats use binary
   floating-point rounding (`2.675` is stored as `2.67499...`), so use a `Decimal` where
   the last digit matters.
@@ -96,7 +96,7 @@ defmodule BeamLabCountries.Formats do
         nil
 
       formats ->
-        decimals = decimals!(opts, :decimals, default_decimals(number))
+        decimals = decimals!(opts, :decimals, default_decimals(number), number)
         {sign, digits} = digits(number, decimals)
         sign <> group(digits, formats.group, formats.decimal)
     end
@@ -160,10 +160,11 @@ defmodule BeamLabCountries.Formats do
     * `:currency` - an ISO 4217 code to use instead of the country's own
     * `:native` - use the sign of the currency's own country (`"kr"` rather than `"SEK"`),
       whatever the language. Several currencies share one, such as `"$"`. Default: `false`
-    * `:decimals` - the fewest digits after the decimal separator, from `0` to `15`.
+    * `:decimals` - the fewest digits after the decimal separator, from `0` to `30` (`15` for a
+      float).
       Default: the currency's `decimal_digits`
     * `:max_decimals` - round to this many digits instead and drop trailing zeros down to
-      `:decimals`, from `0` to `15`. Default: `:decimals`, also when it is less than that
+      `:decimals`, in the same range. Default: `:decimals`, also when it is less than that
 
   ## Examples
 
@@ -210,8 +211,8 @@ defmodule BeamLabCountries.Formats do
     with %{} = formats <- formats(source),
          code when is_binary(code) <- Keyword.get(opts, :currency, formats.currency_code),
          %{} = currency <- Currencies.get(code) do
-      min = decimals!(opts, :decimals, currency.decimal_digits)
-      max = max(decimals!(opts, :max_decimals, min), min)
+      min = decimals!(opts, :decimals, currency.decimal_digits, amount)
+      max = max(decimals!(opts, :max_decimals, min, amount), min)
 
       {sign, digits} = digits(amount, max)
 
@@ -344,13 +345,17 @@ defmodule BeamLabCountries.Formats do
     sign <> (year |> abs() |> Integer.to_string() |> String.pad_leading(4, "0"))
   end
 
-  defp decimals!(opts, key, default) do
+  # `Float.round/2` stops at 15. Integers and decimals are exact; 30 only keeps the text sane.
+  defp decimals!(opts, key, default, number) do
+    limit = if is_float(number), do: 15, else: 30
+
     case Keyword.get(opts, key, default) do
-      n when is_integer(n) and n in 0..15 ->
+      n when is_integer(n) and n in 0..limit//1 ->
         n
 
       other ->
-        raise ArgumentError, "#{inspect(key)} must be an integer in 0..15, got: #{inspect(other)}"
+        raise ArgumentError,
+              "#{inspect(key)} must be an integer in 0..#{limit}, got: #{inspect(other)}"
     end
   end
 

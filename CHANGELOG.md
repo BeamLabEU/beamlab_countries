@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.2.1 - 2027-01-01
+
+### Fixed
+- `Formats.format_number/3` and `format_currency/3` take up to 30 decimals for an integer or a `Decimal`; they raised above 15, so a price of `0.00000000000141` could not be written. A float still takes 15, the most `Float.round/2` does
+
 ## 2.2.0 - 2027-01-01
 
 Amounts of money look different in many countries after this release; see **Changed**.

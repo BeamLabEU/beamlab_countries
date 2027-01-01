@@ -36,8 +36,8 @@ defmodule BeamLabCountries.FormatsTest do
     end
 
     test "rejects invalid :decimals" do
-      for amount <- [1, 1.0], decimals <- [-1, 1.5, 16, nil, "2"] do
-        assert_raise ArgumentError, ~r/:decimals.*0\.\.15/, fn ->
+      for {amount, limit} <- [{1, 30}, {1.0, 15}], decimals <- [-1, 1.5, limit + 1, nil, "2"] do
+        assert_raise ArgumentError, ~r/:decimals.*0\.\.#{limit}/, fn ->
           Formats.format_number("DE", amount, decimals: decimals)
         end
       end
@@ -46,6 +46,7 @@ defmodule BeamLabCountries.FormatsTest do
     test "accepts the maximum precision for integers and floats" do
       assert Formats.format_number("DE", 1, decimals: 15) == "1,000000000000000"
       assert Formats.format_number("DE", 1.25, decimals: 15) == "1,250000000000000"
+      assert Formats.format_number("DE", 1, decimals: 30) == "1," <> String.duplicate("0", 30)
     end
 
     test "keeps large integer inputs exact" do
@@ -321,10 +322,24 @@ defmodule BeamLabCountries.FormatsTest do
       assert Formats.format_currency("US", 0.00003, max_decimals: 5) == "$0.00003"
     end
 
+    test "a tiny exact amount keeps every digit" do
+      tiny = Decimal.new("0.00000000000141")
+      assert Formats.format_currency("US", tiny, decimals: 18) == "$0.000000000001410000"
+
+      assert Formats.format_currency("US", tiny, decimals: 0, max_decimals: 18) ==
+               "$0.00000000000141"
+    end
+
     test "invalid values raise" do
-      for key <- [:decimals, :max_decimals], value <- [-1, 16, 1.5, nil, "2"] do
-        assert_raise ArgumentError, ~r/#{key}.*0\.\.15/, fn ->
-          Formats.format_currency("US", 1, [{key, value}])
+      for key <- [:decimals, :max_decimals],
+          {amount, limit, values} <- [
+            {1, 30, [-1, 31, 1.5, nil, "2"]},
+            {Decimal.new("1"), 30, [-1, 31]},
+            {1.5, 15, [-1, 16]}
+          ],
+          value <- values do
+        assert_raise ArgumentError, ~r/#{key}.*0\.\.#{limit}/, fn ->
+          Formats.format_currency("US", amount, [{key, value}])
         end
       end
     end
