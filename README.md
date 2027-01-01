@@ -9,7 +9,7 @@ It is based on the data from the pretty popular but abandoned Elixir library [Co
 ```elixir
 defp deps do
   [
-    {:beamlab_countries, "~> 2.0"}
+    {:beamlab_countries, "~> 2.2"}
   ]
 end
 ```
